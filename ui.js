@@ -8,7 +8,7 @@ document.addEventListener('click',e=>{if(!toggle.contains(e.target))menu(false)}
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape' && nav.classList.contains('open')){menu(false);toggle.focus()}
 })
-const filters=document.querySelector('.filters')
+const filters=document.querySelector('#work .filters')
 if(filters){
   const legacy=()=>{const key=location.hash.slice(1); if(['wing','nozzle','solver','heatsink','ai'].includes(key))location.replace((key==='ai'?'turbofan':key)+'.html')}
   legacy()

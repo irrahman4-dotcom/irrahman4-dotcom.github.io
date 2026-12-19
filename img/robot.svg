@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 400">
+<defs>
+  <linearGradient id="surface" x2=".9" y2="1"><stop stop-color="#f0f6ff"/><stop offset="1" stop-color="#ccdbee"/></linearGradient>
+  <linearGradient id="metal" x2="1" y2=".2"><stop stop-color="#7190b1"/><stop offset=".5" stop-color="#f6fbff"/><stop offset="1" stop-color="#99aec7"/></linearGradient>
+  <pattern id="ridges" width="58" height="11" patternUnits="userSpaceOnUse"><path d="M0 2H58" stroke="#526075" stroke-width="3"/></pattern>
+  <g id="wheel">
+   <rect width="53" height="118" rx="11" fill="#101929"/>
+   <rect width="41" x="6" height="116" y="1" rx="8" fill="url(#ridges)"/>
+  </g>
+  <g id="ir"><rect x="-14" width="28" height="43" rx="5" fill="#0d192c"/><circle cy="11" r="6" fill="#dae8f6"/><circle cy="29" r="6" fill="#55728e"/></g>
+  <g id="bolt"><circle r="6" fill="#dceaff" stroke="#8499b8" stroke-width="2"/><path d="M-3 0H3" stroke="#24395e" stroke-width="2"/></g>
+  <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="4" dy="11" stdDeviation="9" flood-color="#112442" flood-opacity=".32"/></filter>
+</defs>
+<rect width="620" height="400" fill="url(#surface)"/>
+<path d="M-10 348C162 370 232 326 310 200S435 -27 658 36" fill="none" stroke="#1f2d43" stroke-width="38"/>
+<g transform="rotate(30 310 200)" filter="url(#shadow)">
+<path d="M185 208H435" stroke="#8898b3" stroke-width="20"/>
+<use href="#wheel" x="160" y="154"/><use href="#wheel" x="407" y="154"/>
+<rect x="220" y="112" width="180" height="205" rx="31" fill="#4d7097"/>
+<rect x="220" y="105" width="180" height="205" rx="31" fill="#f7b12c"/>
+<rect x="250" y="62" width="120" height="78" rx="12" fill="#476381"/>
+<rect x="226" y="65" width="168" height="50" rx="9" fill="#2544a2"/>
+<use href="#ir" x="250" y="57"/><use href="#ir" x="310" y="57"/><use href="#ir" x="370" y="57"/>
+<circle cx="310" cy="85" r="6" fill="#43ffd3" stroke="#fff" stroke-width="2"/>
+<path d="M282 175C239 136 262 126 269 112M297 160Q257 126 286 112M354 159Q382 132 350 112" fill="none" stroke="#243756" stroke-width="6"/>
+<path d="M291 167Q249 125 280 112M344 155Q365 123 330 112" fill="none" stroke="#eb511c" stroke-width="5"/>
+<rect x="238" y="148" width="144" height="107" rx="9" fill="#075f91"/>
+<rect x="246" y="155" width="115" height="10" fill="#1b2438"/><rect x="248" y="239" width="115" height="10" fill="#1b2438"/>
+<path d="M250 160H360M250 244H360" stroke="#d9bd69" stroke-dasharray="3 6" stroke-width="4"/>
+<rect x="259" y="180" width="74" height="36" rx="3" fill="#111d31"/>
+<path d="M263 181H330M263 216H330" stroke="#c9d5ec" stroke-width="7" stroke-dasharray="3 5"/>
+<rect x="352" y="176" width="35" height="33" rx="3" fill="url(#metal)"/>
+<circle cx="346" cy="228" r="5" fill="#63ffbf"/>
+<rect x="262" y="264" width="94" height="33" rx="6" fill="#192c43"/>
+<path d="M271 271H347M271 281H347M271 291H347" stroke="#577497" stroke-width="3"/>
+<use href="#bolt" x="240" y="132"/><use href="#bolt" x="380" y="132"/><use href="#bolt" x="240" y="281"/><use href="#bolt" x="380" y="281"/>
+</g></svg>

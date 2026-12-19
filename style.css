@@ -206,3 +206,35 @@ footer .actions{align-items:start;flex-direction:column;gap:20px}
 }
 @media(max-width:380px){.modelname .icon,.drag .icon{display:none}.filters button{padding:10px}.actions .btn{padding:0 13px}.head{gap:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+.filters{flex-wrap:wrap}
+.formula-1 .cover img,.tailplane .cover img,.line-follower .cover img{object-fit:cover}
+.formula-1 .cover img{width:100%;height:147%;object-position:48% 50%}
+.study .comparison .duo{margin-top:20px}
+.flow-panel figcaption{margin-top:8px}
+.flow-panel b,.results caption{color:var(--ink)}
+.study figure a{display:block;cursor:zoom-in}
+.study figure a:hover img{outline:2px solid var(--blue);outline-offset:3px}
+.study h2{font-size:clamp(1.6rem,2.25vw,2.2rem);color:var(--ink);margin-bottom:18px}
+.results{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.results caption{text-align:left;font-weight:600;font-size:1.15rem;padding-bottom:15px}
+.results :is(th,td){text-align:right;border-bottom:1px solid var(--line);padding:15px 6px}
+.results th:first-child{text-align:left}
+.results thead th{font-size:.94rem;color:var(--mut);font-weight:550;background:var(--cool)}
+.results tbody th{font-weight:560}
+.results tbody td:last-child{color:var(--blue);font-weight:600}
+.study .response{grid-template-columns:1.35fr 1fr;gap:4vw}
+.response img{border:1px solid var(--line)}
+.steering p{color:var(--mut)}
+.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}
+.choices button{border:1px solid #c8d2e3;border-radius:8px;font:600 1rem Consolas,monospace;letter-spacing:.1em;min-height:44px}
+.choices button:hover{border-color:var(--blue)}
+.choices [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+.steering #reading{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.motor{display:grid;grid-template-columns:6em 1fr 2em;gap:10px;align-items:center;margin-top:8px;font-size:1rem}
+.motor b{text-align:right;font-variant-numeric:tabular-nums}
+.motor meter{width:100%;height:20px}
+.motor meter::-webkit-meter-optimum-value{background:var(--blue)}
+.motor meter::-moz-meter-bar{background:var(--blue)}
+@media(max-width:800px){.study .response{grid-template-columns:1fr;gap:24px}}
+@media(max-width:490px){.filters button{padding:11px 9px;font-size:.88rem}.results{font-size:.96rem}.results :is(th,td){padding:12px 4px}}
+@media(max-width:390px){#work .filters button{padding-inline:6px;font-size:.84rem}}
