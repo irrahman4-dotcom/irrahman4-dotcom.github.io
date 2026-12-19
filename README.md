@@ -1,13 +1,11 @@
-# Izhar Rahman portfolio
+# Izhar Rahman | Mechanical Engineering
 
-A plain HTML site. No build step.
+The portfolio is served from the root of the main branch at https://irrahman4-dotcom.github.io/.
 
-- `index.html`: all text
-- `style.css`: colours and layout
-- `viewer.js`: the 3D viewers
-- `heat.js`: the live heat equation demo and the page map on the right edge
-- `models/`, `img/`: 3D models, pictures and video
-- `vendor/`: three.js (MIT licence, see `vendor/LICENSE`)
+- Edit index.html for the home page, research, experience and project summaries.
+- Each project has a separate HTML page at the repository root.
+- style.css controls the layout. ui.js handles navigation, filtering and expanded model views.
+- viewer.js displays the 3D models. heat.js runs the heat diffusion demo on solver.html.
+- fonts/, img/, models/ and vendor/ contain the local assets and libraries.
 
-To preview on your computer, run `python -m http.server` in this folder and open http://localhost:8000.
-Opening `index.html` directly shows the page, but the 3D models need a server.
+No build step is required. To test locally, run `python -m http.server 8000` in the repository root and open http://localhost:8000/. Use a local web server to enable the interactive 3D models.

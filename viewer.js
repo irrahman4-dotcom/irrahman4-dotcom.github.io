@@ -9,8 +9,8 @@ import {RoomEnvironment} from './vendor/RoomEnvironment.js';
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 // cam: camera position, width: how much of the model must fit across the box
 const VIEW = {
-  turbofan: {cam: [.78, .55, 1.08], target: [.02, 0, 0], fov: 32, spin: 0, fit: 1.1},
-  heatsink: {cam: [.95, .86, 1.1], target: [0, -.035, 0], fov: 32, spin: .5, fit: 1.1},
+  turbofan: {cam: [.84, .5, 1.06], target: [.055, -.035, 0], fov: 28, spin: 0, fit: 1.21},
+  heatsink: {cam: [.95, .86, 1.1], target: [0, -.035, 0], fov: 32, spin: 0, fit: 1.1},
   wing: {cam: [-.3, .88, 1.1], target: [.02, 0, .06], fov: 30, spin: 0, fit: 1.95},
   nozzle: {cam: [.16, .22, 1.2], target: [0, 0, 0], fov: 34, spin: 0, fit: 1}
 };
@@ -22,12 +22,20 @@ async function start(box) {
   gl.toneMapping = name === 'wing' ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping;   // keep the pressure colours exact
   const scene = new THREE.Scene();
   scene.environment = new THREE.PMREMGenerator(gl).fromScene(new RoomEnvironment(), .03).texture;
-  scene.environmentIntensity = {heatsink: .55, wing: .42}[name] ?? .8;
+  scene.environmentIntensity = {heatsink: .55, wing: .42, turbofan:.56}[name] ?? .8;
   const key = new THREE.DirectionalLight(0xffffff, {heatsink: 3.2, wing: 1.1}[name] ?? 1.6); name === 'heatsink' ? key.position.set(-2.4, 1.4, 1) : key.position.set(-1, 2, 2); scene.add(key);
   const cam = new THREE.PerspectiveCamera(v.fov, 1, .01, 20);
 
   const g = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(`models/${name}.glb`);
   scene.add(g.scene);
+  if(name==='turbofan') g.scene.traverse(o=>{
+    if(!o.isMesh) return;
+    const m=o.material;
+    if(m.name==='cap') m.color.set(0xf56826);
+    if(['color','color-3'].includes(m.name)){
+      m.color.set(0x8c9cb1);m.metalness=.62;m.roughness=.36;
+    }
+  });
   let rotor = null;
   if (name === 'heatsink') g.scene.traverse(o => { if (o.isMesh) { o.material.color.set(0x8f98aa); o.material.metalness = .85; o.material.roughness = .42; } });
   g.scene.traverse(o => { if (/Fan/.test(o.name)) rotor ??= o; });
@@ -70,16 +78,23 @@ async function start(box) {
   box.append(c); box.classList.add('on');
 
   const clock = new THREE.Clock(); let seen = true, run = !still;
-  const btn = box.parentElement.querySelector('button');
+  const btn = box.parentElement.querySelector('[data-spin]');
   if (btn) {
-    btn.hidden = false; btn.textContent = run ? 'Stop the fan' : 'Spin the fan';
-    btn.onclick = () => { run = !run; btn.textContent = run ? 'Stop the fan' : 'Spin the fan'; };
+    btn.hidden = false;
+    const update = () => {
+      btn.setAttribute('aria-label',run?'Pause fan':'Spin fan');
+      btn.title = btn.getAttribute('aria-label');
+      btn.classList.toggle('stopped',!run);
+    };
+    update();
+    btn.onclick = () => { run = !run; update(); };
   }
   new IntersectionObserver(e => seen = e[0].isIntersecting).observe(box);
+  let dirty=true; orbit.addEventListener("change",()=>dirty=true);
   gl.setAnimationLoop(() => {
     const dt = Math.min(clock.getDelta(), .05); if (!seen) return;
     if (rotor && run) rotor.rotateX(dt * 1.5);
-    orbit.update(dt); gl.render(scene, cam);
+    orbit.update(dt); if (dirty || (rotor && run)) gl.render(scene, cam); dirty=false;
   });
 }
 

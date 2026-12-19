@@ -44,19 +44,11 @@
   c.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) paint(e); });
   c.addEventListener('pointerleave', () => last = null);
   document.getElementById('cool').onclick = start;
+  c.addEventListener('keydown', e => {
+    if(e.key==='Enter'||e.key===' '){ e.preventDefault(); add(NX/2,NY/2);step();draw(); }
+  });
+  c.setAttribute('aria-label','Live heat map. Drag across the plate or press Space to heat the centre.');
   const watch = new IntersectionObserver(e => seen = e[0].isIntersecting); watch.observe(c);
   start();
   if (!still) { const loop = () => { if (seen) { step(); draw(); } requestAnimationFrame(loop); }; loop(); }
-}
-// Page map on the right edge: one coloured block per section, sized by its length.
-{
-  const map = document.querySelector('.map'), parts = [...document.querySelectorAll('[data-t]')];
-  map.replaceChildren(...parts.map(p => { const a = document.createElement('a'), t = document.createElement('span'); a.href = '#' + p.id; a.style.background = p.style.getPropertyValue('--f'); t.textContent = p.dataset.t; a.append(t); return a; }));
-  const place = () => {
-    const top = parts.map(p => p.getBoundingClientRect().top + scrollY), end = document.documentElement.scrollHeight;
-    parts.forEach((p, i) => map.children[i].style.flexGrow = (top[i + 1] ?? end) - top[i]);
-    let on = 0; top.forEach((t, i) => { if (t <= scrollY + innerHeight * .45) on = i; });
-    [...map.children].forEach((a, i) => i === on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-  };
-  addEventListener('scroll', place, {passive: true}); const grow = new ResizeObserver(place); grow.observe(document.body);
 }

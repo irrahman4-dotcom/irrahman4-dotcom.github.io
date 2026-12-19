@@ -1,82 +1,77 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Izhar Rahman portfolio</title>
-<meta name="claude:search" content="Engineering portfolio website of Izhar Rahman, a mechanical engineer working in CFD, thermal simulation and energy projects. Visitors rotate 3D models of a rocket nozzle, a printed heatsink and aircraft wings, paint heat onto a live heat equation demo, and read results, research, experience and contact details. Full-width colour bands in electric blue, red, navy and yellow. Also a personal website or online resume.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Mechanical engineer in thermal and fluid simulation. Printed heatsink, rocket nozzle, aircraft wing and battery projects, checked against tests and published data.">
-<meta property="og:title" content="Izhar Rahman, thermal and fluid simulation"><meta property="og:description" content="Printed heatsink, rocket nozzle, aircraft wing and battery projects with 3D models."><meta property="og:type" content="website"><meta property="og:image" content="https://irrahman4-dotcom.github.io/img/share.jpg"><meta property="og:url" content="https://irrahman4-dotcom.github.io/"><meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://irrahman4-dotcom.github.io/"><link rel="stylesheet" href="style.css">
-<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script></head><body>
-<header class="hero" id="top" data-t="Top" style="--f:#00f">
-<nav aria-label="Main"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
-<h1>Izhar Rahman</h1>
-<div class="v3 plume" data-model="nozzle" data-label="3D cutaway of a dual-bell rocket nozzle with the simulated Mach number field inside."><img src="img/nozzle.webp" alt="Cutaway rocket nozzle with its exhaust coloured by Mach number"></div>
-<div class="intro"><p><b>I simulate how heat and air move, then check the answer against a test or published data.</b> Mechanical engineer, M.S.E. at the University of Pennsylvania, graduating May 2027.</p>
-<div class="cta"><a href="#work">See the projects</a><a href="mailto:ir.rahman4@gmail.com">Email me</a></div></div>
-<p class="note">Exhaust of my dual-bell nozzle at altitude. Red is about Mach 5.5. Drag to rotate.</p>
-</header>
-<main id="work">
-
-<section class="plain" id="nozzle" data-t="Rocket nozzle" style="--f:#2b5bff"><div class="w">
-<div class="hd"><h2>A rocket nozzle that adapts to altitude</h2><p>ANSYS Fluent, hydrogen and oxygen combustion. Solo project at Penn, spring 2026.</p></div>
-<div class="duo"><figure><img src="img/sealevel.jpg" alt="Mach contour at sea level, flow separating at the first bell" loading="lazy"><figcaption><b>Sea level.</b> The flow leaves the wall at the first bell, so the nozzle acts like a smaller one.</figcaption></figure>
-<figure><img src="img/altitude.jpg" alt="Mach contour at altitude, flow filling both bells" loading="lazy"><figcaption><b>Altitude.</b> The flow stays attached and fills the second bell.</figcaption></figure></div>
-<div class="split"><div class="copy"><p class="lead">One fixed nozzle cannot suit both launch and high altitude. A dual bell switches between two sizes with no moving parts.</p>
-<p>I modelled the chamber, nozzle and plume, with fine layers on the walls and refined cells through the throat, then solved both cases. I ran a grid convergence study and compared where the flow separates with Schneider et al. (2020). Both cases land on the published plateau for their operating mode.</p>
-<p class="res"><b>0.85%</b><span>grid convergence index, so the mesh adds little uncertainty</span></p></div>
-<figure><div class="pn"><img src="img/validation.webp" alt="Separation position against nozzle pressure ratio. Both of my cases sit on the published plateaus." loading="lazy"></div><figcaption>Where the flow separates, against nozzle pressure ratio (NPR).</figcaption></figure></div>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mechanical Engineering | Izhar Rahman</title>
+<meta name="description" content="Izhar Rahman is a mechanical engineer at the University of Pennsylvania working on CFD, heat transfer and energy systems.">
+<meta property="og:title" content="Mechanical Engineering | Izhar Rahman"><meta property="og:description" content="Izhar Rahman is a mechanical engineer at the University of Pennsylvania working on CFD, heat transfer and energy systems.">
+<meta property="og:image" content="https://irrahman4-dotcom.github.io/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://irrahman4-dotcom.github.io/">
+<link rel="icon" href="ir.svg"><link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script defer src="ui.js"></script>
+<script type="module" src="viewer.js"></script>
+</head><body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap head">
+<a href="#top" class="logo" aria-label="Izhar Rahman home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 53 36" aria-hidden="true"><path fill="#164ff5" fill-rule="evenodd" d="M0 35 9 1h10l-9 34zm15 0 9-34h17c15 0 13 18 1 22l7 12H37l-7-14-4 14zm16-19h6c5 0 7-7 2-7h-6z"/></svg></a>
+<nav id="links" aria-label="Main"><a href="#work">Projects</a><a href="#research">Research</a><a href="#experience">Experience</a></nav>
+<a class="btn contact" href="#contact"><svg class="icon mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>Get in touch</a>
+<button type="button" class="toggle" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg class="icon menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg><svg class="icon close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+</div></header>
+<main id="main"><section class="hero">
+<div class="wrap hero-inner">
+<div class="intro">
+<div class="eyebrow">Mechanical Engineer</div>
+<h1>Izhar<br>Rahman<span>.</span></h1>
+<p>I simulate heat and fluid flow, then check my predictions against experiments and published data.</p>
+<p class="penn">M.S.E. candidate at the University of Pennsylvania.</p>
+<div class="actions"><a href="#work" class="btn blue">View projects</a>
+<a class="btn secondary" href="https://www.linkedin.com/in/izhar-rahman-9705b4178/"><svg class="icon in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3 2h18q1 0 1 1v18q0 1-1 1H3q-1 0-1-1V3q0-1 1-1m2 7v10h3V9zm1.5-4.8a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5M10 9v10h3v-5c0-3.1 3.5-3.2 3.5 0v5h3v-5.9C19.5 8 15 8 13 10.3V9Z"/></svg>LinkedIn</a></div>
+</div>
+<div class="stage turbofan"><svg class="dial" viewBox="0 0 600 460" fill="none" stroke="currentColor" stroke-width=".8" aria-hidden="true">
+<circle cx="315" cy="228" r="206" stroke-dasharray="5 6"/><circle cx="315" cy="228" r="182"/><circle cx="315" cy="228" r="199" stroke-width="5" stroke-dasharray="1 9.42"/>
+<path stroke-dasharray="7 4 1 4" d="M12 228h580M315 4v448"/>
+<path stroke-width="1.4" d="M28 48h12m-6-6v12m520-6h12m-6-6v12M28 398h12m-6-6v12m520-6h12m-6-6v12"/></svg><div class="v3 tb" data-model="turbofan" data-label="3D cutaway of a turbofan engine with fan, compressor, shaft and turbine."><img src="img/turbofan.webp" alt="Cutaway render of a turbofan engine" fetchpriority="high"></div>
+ <div class="tools"><a class="modelname" href="turbofan.html"><svg class="icon cube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.7 12 1.5l9.5 5.2v10.6L12 22.5l-9.5-5.2zM12 12 2.5 6.7M12 12l9.5-5.3M12 12v10.5"/></svg>Turbofan cutaway</a>
+ <span class="drag"><svg class="icon rot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7C-1 9-1 15 9 16m10-9c6 2 6 8-4 9m-3-13v18"/><ellipse cx="12" cy="16" rx="3" ry="2"/></svg>Drag to rotate</span>
+ <button data-spin hidden type="button" aria-label="Pause fan"><svg class="icon pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-width="3.6" d="M8 5v14M16 5v14"/></svg><svg class="icon play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v16l13-8z" fill="currentColor"/></svg></button>
+ <button data-expand type="button" aria-label="Enlarge view"><svg class="icon expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><svg class="icon close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div>
 </div></section>
-
-<section class="field" id="heatsink" data-t="Printed heatsink" style="--f:#dc2000"><div class="w stage">
-<div><h2>A heatsink shape that only a printer can make</h2><p class="lead">Plain fins limit how air reaches hot surfaces. Printing in metal allows channels inside the part that machining cannot cut.</p><p>SolidWorks, COMSOL, ANSYS and additive manufacturing. Senior thesis at GIKI, 2023 to 2024. I led a team of three.</p></div>
-<div class="v3 hs" data-model="heatsink" data-label="3D model of a heatsink with a hexagonal lattice and round side ports."><img src="img/heatsink.webp" alt="Render of my lattice heatsink design" loading="lazy"></div></div></section>
-<section class="plain" style="--f:#dc2000"><div class="w">
-<div class="photos"><figure><img src="img/parts.webp" alt="Four printed metal heatsinks with hexagonal and slotted lattice patterns" loading="lazy"><figcaption>The four printed designs.</figcaption></figure>
-<figure><img src="img/rig.webp" alt="Bench test rig with a fan above a clear box holding a heatsink, next to a digital thermometer and a multimeter" loading="lazy"><figcaption>The bench rig: a fan over a clear box with a heatsink inside.</figcaption></figure></div>
-<div class="split"><div class="copy"><p class="lead">I drew the geometry, printed the parts and built the rig: DC-powered heater, thermocouples, data logger and controlled airflow.</p>
-<p>Then I ran the same air speeds in simulation and on the rig, and compared the average Nusselt number, a measure of heat transfer. The simulation follows the measured trend and reads low at every speed, by 8% to 23%.</p>
-<p class="res"><b>13%</b><span>average gap between simulation and test for this design</span></p></div>
-<figure><svg viewBox="0 0 364 282" role="img" aria-label="Average Nusselt number against air speed. Measured values rise from 36 to 85, simulated from 31 to 78."><line x1="34" x2="280" y1="232" y2="232" class="gl"/><text x="28" y="237" text-anchor="end">0</text><line x1="34" x2="280" y1="180" y2="180" class="gl"/><text x="28" y="184" text-anchor="end">25</text><line x1="34" x2="280" y1="127" y2="127" class="gl"/><text x="28" y="132" text-anchor="end">50</text><line x1="34" x2="280" y1="74" y2="74" class="gl"/><text x="28" y="80" text-anchor="end">75</text><line x1="34" x2="280" y1="22" y2="22" class="gl"/><text x="28" y="27" text-anchor="end">100</text><text x="49" y="252" text-anchor="middle">1</text><text x="123" y="252" text-anchor="middle">2</text><text x="198" y="252" text-anchor="middle">3</text><text x="273" y="252" text-anchor="middle">4</text><text x="157" y="274" text-anchor="middle">Air speed (m/s)</text><polyline class="s1" points="48.9,166.9 86.2,145.3 123.5,126.8 160.7,110.3 198.0,95.2 235.3,81.3 272.5,68.1"/><circle class="s1" cx="48.9" cy="166.9" r="4.5"/><circle class="s1" cx="86.2" cy="145.3" r="4.5"/><circle class="s1" cx="123.5" cy="126.8" r="4.5"/><circle class="s1" cx="160.7" cy="110.3" r="4.5"/><circle class="s1" cx="198.0" cy="95.2" r="4.5"/><circle class="s1" cx="235.3" cy="81.3" r="4.5"/><circle class="s1" cx="272.5" cy="68.1" r="4.5"/><polyline class="s2" points="48.9,156.9 86.2,135.7 123.5,95.2 160.7,87.6 198.0,79.1 235.3,63.9 272.5,54.4"/><circle class="s2" cx="48.9" cy="156.9" r="4.5"/><circle class="s2" cx="86.2" cy="135.7" r="4.5"/><circle class="s2" cx="123.5" cy="95.2" r="4.5"/><circle class="s2" cx="160.7" cy="87.6" r="4.5"/><circle class="s2" cx="198.0" cy="79.1" r="4.5"/><circle class="s2" cx="235.3" cy="63.9" r="4.5"/><circle class="s2" cx="272.5" cy="54.4" r="4.5"/><text x="284" y="55" class="b">Measured</text><text x="284" y="81" class="b">Simulated</text></svg><figcaption>Average Nusselt number, hexagonal design with side airflow.</figcaption></figure></div>
-<figure class="wide"><div class="white"><img src="img/airflow.webp" alt="COMSOL streamlines passing through the heatsink, fast red air entering and slower blue air leaving" loading="lazy"></div><figcaption>COMSOL streamlines at 4 m/s. Red is fast air, blue is slow.</figcaption></figure>
-</div></section>
-
-<section class="field night" id="wing" data-t="Aircraft wing" style="--f:#0a0d4d"><div class="w">
-<div class="hd"><h2>Two wing <span style="white-space:nowrap">add-ons</span> that made the wing worse</h2><p>ANSYS Fluent and a wind tunnel. Course project with one teammate, GIKI, 2023.</p></div></div>
-<div class="v3 wg" data-model="wing" data-label="3D models of three wings coloured by surface pressure: plain, dimpled, and with vortex generators."><img src="img/wing.webp" alt="Three wings coloured by simulated surface pressure: plain, with hexagonal dimples, and with small fins called vortex generators" loading="lazy"></div>
-<div class="w"><div class="cb"><span>Suction</span><i></i><span>High pressure</span><span class="cap">Back to front: plain, dimples, vortex generators. 30 m/s. Drag to rotate.</span></div>
-<div class="split"><div class="copy"><p class="lead">Dimples help a golf ball, and small fins called vortex generators can delay stall. Would either cut a light aircraft wing's drag at cruise?</p>
-<p>No. At zero angle of attack both raised drag and lost lift. Any benefit would be near stall, which is the next case to run.</p>
-<p>We printed the plain wing and tested it at 30 m/s. Simulated lift is 16% above the tunnel average (4.47 N against 3.85 N). Simulated drag reads 38% low, against tunnel readings that scatter widely. I calculated drag twice from the saved results, and the two agree within 1%.</p></div>
-<div class="bars"><h3>Drag, and the lift that came with it</h3>
-<div><b>Plain wing</b><span><i style="width:45.6%;background:#3ff5b0"></i>0.36 N</span><small>4.47 N of lift</small></div>
-<div><b>Dimples</b><span><i style="width:66.5%;background:#ffd21f"></i>0.52 N</span><small>3.25 N of lift</small></div>
-<div><b>Vortex generators</b><span><i style="width:99.5%;background:#ff5a2b"></i>0.78 N</span><small>2.71 N of lift</small></div></div></div></div></section>
-
-<section class="field sun" id="solver" data-t="Heat solver" style="--f:#ffd21f"><div class="w">
-<div class="hd"><h2>A heat equation solver, written from scratch</h2><p>MATLAB. University of Pennsylvania, spring 2026.</p></div>
-<div class="heat"><canvas id="heat" tabindex="0" role="img" aria-label="Live heat map with fifteen heated spots. Drag across it to add heat."></canvas></div>
-<div class="bar"><p>Drag across the plate to add heat. This browser demo runs the same numerical scheme as my MATLAB solver.</p><button type="button" id="cool">Start again</button></div>
-<div class="split"><div class="copy"><p class="lead">I used it to predict how warm a lithium-ion battery cell gets, and compared three cooling levels with a published study.</p>
-<p>I calibrated the heat source on the weakest cooling case only, then predicted the other two. The solver uses the Peaceman-Rachford ADI scheme. I confirmed second-order accuracy in space (measured rate 1.98 to 2.00), showed it stays stable where the simple explicit method fails, and matched an exact solution first.</p>
-<p class="res"><b>8.1%</b><span>largest difference from the published study</span></p></div>
-<div class="bars pair"><h3>Temperature rise at 1C discharge</h3>
-<div><b>Cooling 5 W/m²K</b><span><i style="width:98%;background:#0a0d4d"></i>1.44 K mine</span><span><i style="width:100%" class="o"></i>1.47 K published</span></div>
-<div><b>10 W/m²K</b><span><i style="width:50.3%;background:#0a0d4d"></i>0.74 K mine</span><span><i style="width:54.4%" class="o"></i>0.80 K published</span></div>
-<div><b>15 W/m²K</b><span><i style="width:33.3%;background:#0a0d4d"></i>0.49 K mine</span><span><i style="width:36.1%" class="o"></i>0.53 K published</span></div>
-<small>Published values: Morali (2024).</small></div></div></div></section>
-
-<section class="plain" id="research" data-t="Research" style="--f:#12bfe0"><div class="w"><div class="split top"><h2>Current research: storing CO₂ in salty groundwater</h2><div class="copy"><p class="lead">I work with Professor Hugo Ulloa at Penn, modelling how dissolved CO₂ sinks through brine and how the Earth's heat changes it.</p><p>So far I have run a ten-case COMSOL sweep, compared the plumes with published stability theory, traced an unexpected trend back to mesh resolution, and written a MATLAB flow solver for a related problem.</p></div></div></div></section>
-
-<section class="plain rule" id="ai" data-t="AI tools" style="--f:#ff7a1f"><div class="w"><div class="hd"><h2>Working with AI tools</h2><p>A simulation set up by an AI agent, and a tool I built on a language model.</p></div>
-<div class="duo"><div><div class="v3 tb" data-model="turbofan" data-label="3D cutaway of a turbofan engine with fan, compressor, shaft and turbine."><img src="img/turbofan.webp" alt="Cutaway render of a turbofan engine" loading="lazy"></div><div class="bar"><p>Cutaway model. Drag to rotate.</p><button type="button" id="spin" hidden>Stop the fan</button></div></div>
-<figure><div class="white"><video src="img/streamlines.mp4" poster="img/streamlines.jpg" muted loop playsinline controls preload="none" aria-label="Streamlines and particles moving through the engine"></video></div><figcaption>Particles following the flow at one instant, after one full shaft turn (60 ms).</figcaption></figure></div>
-<div class="duo text"><div><h3>Turbofan with a turning shaft, December 2026</h3><p>I used an AI coding agent (Codex) to script the SolidWorks model and set up a sliding-mesh run in Flow Simulation, with the rotor turning at 1000 RPM. About 94% of the air leaves through the bypass duct.</p><p>It is a low-speed study of one shaft turn on one mesh, without combustion, and has not been checked against a test.</p></div>
-<div><h3>PaperBridge, 2026</h3><p>A reading tool for research papers. It takes a PDF, pulls out the sections and equations, and explains them at my level, marking what the paper says apart from what the model inferred.</p><p>Python package with a FastAPI backend and a React front end, using the Claude API. I use it on papers for my CO₂ research.</p></div></div></div></section>
-</main>
-
-<section class="plain rule" id="experience" data-t="Experience" style="--f:#8f9dff"><div class="w"><h2>Experience</h2>
+<section id="work" class="wrap block">
+<div class="titlebar"><h2>Selected projects</h2><div class="filters" role="group" aria-label="Filter projects" hidden>
+<button type="button" aria-pressed="true">All</button><button type="button" aria-pressed="false">Fluids</button><button type="button" aria-pressed="false">Thermal</button><button type="button" aria-pressed="false">Software</button></div></div>
+<div class="projects">
+<a class="project nozzle" href="nozzle.html" data-group="Fluids">
+<div class="cover"><img loading="lazy" src="img/nozzle.webp" alt=""><span><svg class="icon plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span></div>
+<div class="category">ANSYS Fluent</div><h3>Dual-bell rocket nozzle</h3><p>At altitude, the exhaust fills both bells. At sea level, it separates at the first bell.</p></a>
+<a class="project heatsink" href="heatsink.html" data-group="Thermal">
+<div class="cover"><img loading="lazy" src="img/heatsink.webp" alt=""><span><svg class="icon plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span></div>
+<div class="category">COMSOL · SolidWorks</div><h3>3D-printed lattice heatsink</h3><p>I printed four metal heatsinks and compared simulated heat transfer with bench tests.</p></a>
+<a class="project wing" href="wing.html" data-group="Fluids">
+<div class="cover"><img loading="lazy" src="img/wing.webp" alt=""><span><svg class="icon plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span></div>
+<div class="category">ANSYS Fluent · Wind tunnel</div><h3>Aircraft wing aerodynamics</h3><p>Dimples and vortex generators both increased drag and reduced lift at cruise.</p></a>
+<a class="project solver" href="solver.html" data-group="Thermal">
+<div class="cover"><img loading="lazy" src="img/heat.svg" alt=""><span><svg class="icon plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span></div>
+<div class="category">MATLAB</div><h3>Battery heat solver</h3><p>I wrote a heat solver and predicted battery temperatures within 8.1% of published results.</p></a>
+<a class="project turbofan" href="turbofan.html" data-group="Fluids">
+<div class="cover"><img loading="lazy" src="img/turbofan.webp" alt=""><span><svg class="icon plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span></div>
+<div class="category">SolidWorks Flow Simulation</div><h3>Turbofan flow simulation</h3><p>About 94% of the airflow went through the bypass duct in a low-speed simulation.</p></a>
+<a class="project paperbridge" href="paperbridge.html" data-group="Software">
+<div class="cover"><img loading="lazy" src="img/paper.svg" alt=""><span><svg class="icon plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span></div>
+<div class="category">Python · FastAPI · React</div><h3>PaperBridge</h3><p>I built a reading tool that separates what a research paper says from what an AI model infers.</p></a></div><span class="sr" role="status"></span></section>
+<section id="research" class="band block"><div class="wrap split">
+<div><div class="eyebrow">Current research</div><h2>Storing CO₂ in salty groundwater</h2></div>
+<div class="copy"><p class="lead">I work with Professor Hugo Ulloa at Penn to model how dissolved CO₂ sinks through brine and how heat from the Earth changes that motion.</p>
+<p>I ran ten COMSOL simulations and compared the plumes with published stability theory. I traced an unexpected trend to the mesh resolution and wrote a MATLAB flow solver for a related problem.</p></div></div></section>
+<section class="wrap block" id="experience"><h2>Experience</h2>
 <div class="jb"><div><h3>Penn Graduate School of Education</h3><span>Facilities and project management intern</span><span>Philadelphia, May 2026 to present</span></div><p>Support the facility manager on billing and budget review, project documentation, site walks and space planning, using MS Project.</p></div>
 <div class="jb"><div><h3>FFBL Power Company</h3><span>Management associate, engineering projects</span><span>Islamabad, November 2024 to July 2025</span></div><p>Worked on the feasibility study for a power plant extension and on a high-voltage transmission line: schedules, cost estimates, vendor selection and licensing. Built an automated tracker that routed vendor questions to the right engineers and saved about two weeks.</p></div>
 <div class="jb"><div><h3>MOL Group Pakistan</h3><span>Supply chain engineering intern</span><span>Karak, July to August 2023</span></div><p>Automated inventory reporting in Python, cutting processing time by about 60% and flagging parts already in stock before they were reordered.</p></div>
-<div class="sk"><div><h3>Simulation</h3><p>ANSYS Fluent, CFX and Mechanical, COMSOL, meshing, grid convergence, validation</p></div><div><h3>Design and code</h3><p>SolidWorks, MATLAB, Python, finite difference, finite volume and spectral methods</p></div><div><h3>Lab and shop</h3><p>Additive manufacturing, thermocouples, data logging, test rigs, shop tools</p></div><div><h3>Education</h3><p>M.S.E. Mechanical Engineering, University of Pennsylvania, 2027. B.E. Mechanical Engineering, GIKI, 2024</p></div></div></div></section>
-<footer class="field" id="contact" data-t="Contact" style="--f:#00f"><div class="w"><h2>Open to full-time roles from June 2027</h2><a class="mail" href="mailto:ir.rahman4@gmail.com">ir.rahman4@gmail.com</a><div class="foot"><p>Thermal, CFD, simulation and energy engineering. Based in Philadelphia and willing to relocate.</p><a href="https://www.linkedin.com/in/izhar-rahman-9705b4178/">LinkedIn profile</a></div></div></footer>
-<nav class="map" aria-label="Page map"></nav>
-<script src="heat.js"></script><script type="module" src="viewer.js"></script></body></html>
+<div class="sk"><div><h3>Simulation</h3><p>ANSYS Fluent, CFX and Mechanical, COMSOL, meshing, grid convergence, validation</p></div><div><h3>Design and code</h3><p>SolidWorks, MATLAB, Python, finite difference, finite volume and spectral methods</p></div><div><h3>Lab and shop</h3><p>Additive manufacturing, thermocouples, data logging, test rigs, shop tools</p></div><div><h3>Education</h3><p>M.S.E. Mechanical Engineering, University of Pennsylvania, 2027. B.E. Mechanical Engineering, GIKI, 2024</p></div></div>
+</section></main><footer id="contact"><div class="wrap">
+<div class="eyebrow">Contact</div><h2>Let’s get in touch.</h2>
+<p>I’m looking for full-time roles in thermal engineering, CFD and energy starting in June 2027. I’m based in Philadelphia and open to relocating.</p>
+<div class="actions"><a class="btn" href="mailto:ir.rahman4@gmail.com"><svg class="icon mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>ir.rahman4@gmail.com</a><a class="social" href="https://www.linkedin.com/in/izhar-rahman-9705b4178/"><svg class="icon in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3 2h18q1 0 1 1v18q0 1-1 1H3q-1 0-1-1V3q0-1 1-1m2 7v10h3V9zm1.5-4.8a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5M10 9v10h3v-5c0-3.1 3.5-3.2 3.5 0v5h3v-5.9C19.5 8 15 8 13 10.3V9Z"/></svg>LinkedIn</a></div>
+<div class="end"><span>Izhar Rahman</span><a href="#top">Back to top</a></div>
+</div></footer></body></html>

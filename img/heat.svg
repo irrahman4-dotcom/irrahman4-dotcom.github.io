@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360"><defs>
+<radialGradient id="temp"><stop stop-color="#a51100"/><stop offset=".22" stop-color="#fe4b02"/><stop offset=".35" stop-color="#f9ca27"/><stop offset=".53" stop-color="#6aed63"/><stop offset=".75" stop-color="#1dbbea"/><stop offset="1" stop-color="#2756c8"/></radialGradient>
+<pattern id="cells" width="120" height="120" patternUnits="userSpaceOnUse"><rect width="120" height="120" fill="url(#temp)"/></pattern>
+<filter id="soft"><feGaussianBlur stdDeviation="5"/></filter></defs>
+<rect x="-60" y="-60" width="720" height="480" fill="url(#cells)" filter="url(#soft)"/></svg>
