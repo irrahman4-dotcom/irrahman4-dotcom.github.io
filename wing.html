@@ -2,8 +2,8 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aircraft wing aerodynamics | Izhar Rahman</title>
-<meta name="description" content="Dimples and vortex generators both increased drag and reduced lift at cruise.">
-<meta property="og:title" content="Aircraft wing aerodynamics | Izhar Rahman"><meta property="og:description" content="Dimples and vortex generators both increased drag and reduced lift at cruise.">
+<meta name="description" content="The plain wing had the least simulated drag. I checked the result against wind tunnel data at 30 m/s.">
+<meta property="og:title" content="Aircraft wing aerodynamics | Izhar Rahman"><meta property="og:description" content="The plain wing had the least simulated drag. I checked the result against wind tunnel data at 30 m/s.">
 <meta property="og:image" content="https://irrahman4-dotcom.github.io/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://irrahman4-dotcom.github.io/wing.html">
 <link rel="icon" href="ir.svg"><link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -15,19 +15,20 @@
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap head">
 <a href="index.html" class="logo" aria-label="Izhar Rahman home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 53 36" aria-hidden="true"><path fill="#164ff5" fill-rule="evenodd" d="M0 35 9 1h10l-9 34zm15 0 9-34h17c15 0 13 18 1 22l7 12H37l-7-14-4 14zm16-19h6c5 0 7-7 2-7h-6z"/></svg></a>
-<nav id="links" aria-label="Main"><a href="index.html#work">Projects</a><a href="index.html#research">Research</a><a href="index.html#experience">Experience</a></nav>
+<nav id="links" aria-label="Main"><a href="index.html#work">Projects</a><a href="index.html#research">Research</a><a href="index.html#experience">Experience</a><a class="cv" href="Izhar-Rahman-Resume.pdf" download><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h5"/></svg>Résumé</a></nav>
 <a class="btn contact" href="#contact"><svg class="icon mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>Get in touch</a>
 <button type="button" class="toggle" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg class="icon menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg><svg class="icon close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
 </div></header><main id="main" class="wrap study">
- <div class="crumb"><a href="index.html#work">All projects</a> / Fluids / 2023</div><h1>Aircraft wing aerodynamics</h1><p class="summary">A teammate and I used ANSYS Fluent and a wind tunnel to compare three wing designs at GIKI.</p>
+ <div class="crumb"><a href="index.html#work">All projects</a> / Fluids / 2023</div><h1>Aircraft wing aerodynamics</h1><p class="summary">We tested whether surface dimples or vortex generators could reduce drag at cruise. At 30 m/s and zero angle of attack, the plain wing had the lowest simulated drag and the highest lift.</p>
+<div class="brief"><div><span>Two-person study · GIKI</span><p>I calculated drag two ways from the saved Fluent results. The two estimates agreed within 1%.</p></div><div><span>0.36 N drag for the plain wing</span><p>The tunnel exposed a larger uncertainty. Simulated drag was 38% lower than the measured average.</p></div></div>
  <div class="stage wing"><div class="v3 wg" data-model="wing" data-label="3D models of three wings coloured by surface pressure: plain, dimpled, and with vortex generators."><img src="img/wing.webp" alt="Three wings coloured by simulated surface pressure: plain, with hexagonal dimples, and with small fins called vortex generators"></div>
  <div class="tools">
  <span class="drag"><svg class="icon rot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7C-1 9-1 15 9 16m10-9c6 2 6 8-4 9m-3-13v18"/><ellipse cx="12" cy="16" rx="3" ry="2"/></svg>Drag to rotate</span>
 
  <button data-expand type="button" aria-label="Enlarge view"><svg class="icon expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><svg class="icon close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div><div class="cb"><span>Suction</span><i></i><span>High pressure</span><span class="cap">From back to front at 30 m/s, the wings are plain, dimpled and fitted with vortex generators.</span></div>
-<div class="split"><div class="copy"><p class="lead">Dimples help a golf ball, and small fins called vortex generators can delay stall. Would either cut a light aircraft wing's drag at cruise?</p>
-<p>No. At zero angle of attack both raised drag and lost lift. Any benefit would be near stall, which is the next case to run.</p>
-<p>We printed the plain wing and tested it at 30 m/s. Simulated lift is 16% above the tunnel average (4.47 N against 3.85 N). Simulated drag reads 38% low, against tunnel readings that scatter widely. I calculated drag twice from the saved results, and the two agree within 1%.</p></div>
+<div class="split"><div class="copy"><p class="lead">What the wind tunnel showed</p>
+<p>We printed the plain wing and tested it at 30 m/s. The simulation predicted 4.47 N of lift, about 16% above the measured average of 3.85 N. Drag readings in the tunnel varied more widely.</p>
+<p>At cruise, both modifications increased simulated drag and reduced lift. I would next test the wings near stall, where vortex generators may delay separation.</p></div>
 <div class="bars"><h3>Drag, and the lift that came with it</h3>
 <div><b>Plain wing</b><span><i style="width:45.6%;background:#3ff5b0"></i>0.36 N</span><small>4.47 N of lift</small></div>
 <div><b>Dimples</b><span><i style="width:66.5%;background:#ffd21f"></i>0.52 N</span><small>3.25 N of lift</small></div>
@@ -36,5 +37,5 @@
 <div class="eyebrow">Contact</div><h2>Let’s get in touch.</h2>
 <p>I’m looking for full-time roles in thermal engineering, CFD and energy starting in June 2027. I’m based in Philadelphia and open to relocating.</p>
 <div class="actions"><a class="btn" href="mailto:ir.rahman4@gmail.com"><svg class="icon mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>ir.rahman4@gmail.com</a><a class="social" href="https://www.linkedin.com/in/izhar-rahman-9705b4178/"><svg class="icon in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3 2h18q1 0 1 1v18q0 1-1 1H3q-1 0-1-1V3q0-1 1-1m2 7v10h3V9zm1.5-4.8a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5M10 9v10h3v-5c0-3.1 3.5-3.2 3.5 0v5h3v-5.9C19.5 8 15 8 13 10.3V9Z"/></svg>LinkedIn</a></div>
-<div class="end"><span>Izhar Rahman</span><a href="#top">Back to top</a></div>
+<div class="end"><a class="cv" href="Izhar-Rahman-Resume.pdf" download><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h5"/></svg>Résumé</a><a href="#top">Back to top</a></div>
 </div></footer></body></html>

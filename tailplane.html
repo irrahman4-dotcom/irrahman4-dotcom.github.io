@@ -2,28 +2,49 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tailplane pitch control | Izhar Rahman</title>
-<meta name="description" content="With PID feedback, the simulated tailplane settled in 2.1 seconds and tracked an 18° pitch command.">
-<meta property="og:title" content="Tailplane pitch control | Izhar Rahman"><meta property="og:description" content="With PID feedback, the simulated tailplane settled in 2.1 seconds and tracked an 18° pitch command.">
+<meta name="description" content="Tune a PID controller and compare it with our Simulink result of 2.1 seconds to settle on an 18° command.">
+<meta property="og:title" content="Tailplane pitch control | Izhar Rahman"><meta property="og:description" content="Tune a PID controller and compare it with our Simulink result of 2.1 seconds to settle on an 18° command.">
 <meta property="og:image" content="https://irrahman4-dotcom.github.io/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://irrahman4-dotcom.github.io/tailplane.html">
 <link rel="icon" href="ir.svg"><link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script defer src="ui.js"></script>
+<script defer src="lab.js"></script>
 </head><body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap head">
 <a href="index.html" class="logo" aria-label="Izhar Rahman home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 53 36" aria-hidden="true"><path fill="#164ff5" fill-rule="evenodd" d="M0 35 9 1h10l-9 34zm15 0 9-34h17c15 0 13 18 1 22l7 12H37l-7-14-4 14zm16-19h6c5 0 7-7 2-7h-6z"/></svg></a>
-<nav id="links" aria-label="Main"><a href="index.html#work">Projects</a><a href="index.html#research">Research</a><a href="index.html#experience">Experience</a></nav>
+<nav id="links" aria-label="Main"><a href="index.html#work">Projects</a><a href="index.html#research">Research</a><a href="index.html#experience">Experience</a><a class="cv" href="Izhar-Rahman-Resume.pdf" download><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h5"/></svg>Résumé</a></nav>
 <a class="btn contact" href="#contact"><svg class="icon mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>Get in touch</a>
 <button type="button" class="toggle" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg class="icon menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg><svg class="icon close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
 </div></header><main id="main" class="wrap study">
  <div class="crumb"><a href="index.html#work">All projects</a> / Controls / 2023</div>
 <h1>Tailplane pitch control</h1>
-<p class="summary">Our team modelled a tailplane that could rotate about one axis. We used a measured step response to estimate the dynamics, then tuned a PID controller in MATLAB and Simulink.</p>
+<p class="summary">An 18° command left the tailplane almost 4° short of its target. We used a measured step response to model the motion, then tested whether feedback could close that gap.</p>
+<div class="brief"><div><span>Team controls project</span><p>We compared four manual PID settings using root locus plots, then tuned the gains in Simulink.</p></div><div><span>2.1 s settling time</span><p>The final simulation tracked the 18° command with 1.73% overshoot.</p></div></div>
+<section class="lab" id="pid" hidden aria-label="Interactive PID controller">
+<div class="labtop"><h2>Tune the pitch controller</h2><button type="button" class="restore">Reset gains</button></div>
+<p>This simplified model starts with the project’s gains. Reduce the derivative gain to change the damping, or set the integral gain to zero to see the remaining pitch error.</p>
+<div class="labgrid">
+<div>
+<svg id="trace" viewBox="0 0 490 263" role="img" aria-label="Simulated pitch angle versus time after an 18 degree step"></svg>
+<div class="key"><span>Simulated pitch</span><span>18° command</span></div></div>
+<div class="knobs">
+<label for="kp">Proportional <output for="kp">3.911</output></label>
+<input type="range" id="kp" min="1" max="9" step="0.001" value="3.911">
+<label for="ki">Integral <output for="ki">3.395</output></label>
+<input type="range" id="ki" min="0" max="6" step="0.001" value="3.395">
+<label for="kd">Derivative <output for="kd">1.117</output></label>
+<input type="range" id="kd" min=".1" max="3" step="0.001" value="1.117">
+</div></div>
+<dl aria-live="polite"><div><dt>Peak pitch</dt><dd></dd></div><div><dt>Overshoot</dt><dd></dd></div><div><dt>Pitch at 8 s</dt><dd></dd></div></dl>
+<details><summary>How the browser model works</summary><p>This is a new simulation using the project’s transfer function G(s) = 8.37 / (s² + 2.6814s + 10.69). An ideal PID controller acts on the error between command and pitch. I used a 2 ms integration step and rounded the original gains to three decimals. Derivative filtering and actuator limits are omitted, so the response can differ from the original Simulink run below.</p></details>
+</section>
+
 <div class="split response">
 <figure><a href="img/tailplane-response.jpg" aria-label="Open full-size MATLAB response plot"><img src="img/tailplane-response.jpg" alt="At one second the command steps to 18 degrees. The red closed-loop response tracks it, while the yellow open-loop response settles near 14 degrees."></a><figcaption>Pitch angle over time. Black shows the command, yellow the open loop and red the closed loop.</figcaption></figure>
-<div class="copy"><h2>Closing the gap</h2><p>When we commanded 18°, the open-loop response settled near 14.1°. Feeding the pitch error back into the controller brought the response to the target.</p>
-<p class="res"><b>2.1 s</b><span>closed-loop settling time with 1.73% overshoot in the simulation</span></p></div></div>
+<div class="copy"><h2>Original Simulink result</h2><p>When we commanded 18°, the open-loop response settled near 14.1°. Feeding the pitch error back into the controller brought the response to the target.</p>
+</div></div>
 <div class="split">
 <div class="copy"><h2>Tuning the response</h2><p>We used root locus plots to compare four sets of controller gains. The fourth reduced overshoot but took longer to respond, so we preferred the third among our manual designs.</p><p>We then used Simulink’s automatic tuner. The final gains were 3.911 for the proportional term, 3.395 for the integral term and 1.117 for the derivative term.</p></div>
 <table class="results"><caption>Step response to an 18° command</caption><thead><tr><th scope="col">Response</th><th scope="col">Open loop</th><th scope="col">Closed loop</th></tr></thead><tbody>
@@ -33,5 +54,5 @@
 <div class="eyebrow">Contact</div><h2>Let’s get in touch.</h2>
 <p>I’m looking for full-time roles in thermal engineering, CFD and energy starting in June 2027. I’m based in Philadelphia and open to relocating.</p>
 <div class="actions"><a class="btn" href="mailto:ir.rahman4@gmail.com"><svg class="icon mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>ir.rahman4@gmail.com</a><a class="social" href="https://www.linkedin.com/in/izhar-rahman-9705b4178/"><svg class="icon in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3 2h18q1 0 1 1v18q0 1-1 1H3q-1 0-1-1V3q0-1 1-1m2 7v10h3V9zm1.5-4.8a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5M10 9v10h3v-5c0-3.1 3.5-3.2 3.5 0v5h3v-5.9C19.5 8 15 8 13 10.3V9Z"/></svg>LinkedIn</a></div>
-<div class="end"><span>Izhar Rahman</span><a href="#top">Back to top</a></div>
+<div class="end"><a class="cv" href="Izhar-Rahman-Resume.pdf" download><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h5"/></svg>Résumé</a><a href="#top">Back to top</a></div>
 </div></footer></body></html>
